@@ -1,0 +1,56 @@
+type Genre {
+    id: ID!
+    name: String!
+    description: String
+
+    movies(
+        filter: MovieFilter
+        limit: Int = 10
+        offset: Int = 0
+    ): [Movie!]!
+
+    movieCount: Int!
+
+    createdAt: String!
+    updatedAt: String!
+}
+
+input GenreFilter {
+    id: IntFilter
+    name: StringFilter
+}
+
+input CreateGenreInput {
+    name: String!
+    description: String
+}
+
+input UpdateGenreInput {
+    name: String
+    description: String
+}
+
+extend type Query {
+
+    genre(id: ID!): Genre
+
+    genres(
+        filter: GenreFilter
+        limit: Int = 10
+        offset: Int = 0
+    ): [Genre!]!
+}
+
+extend type Mutation {
+
+    createGenre(
+        input: CreateGenreInput!
+    ): Genre!
+
+    updateGenre(
+        id: ID!
+        input: UpdateGenreInput!
+    ): Genre!
+
+    deleteGenre(id: ID!): Boolean!
+}

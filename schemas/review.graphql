@@ -1,0 +1,63 @@
+type Review {
+    id: ID!
+    movieId: ID!
+    userId: ID!
+
+    rating: Int!
+    comment: String
+
+    movie: Movie!
+    user: User!
+
+    createdAt: String!
+    updatedAt: String!
+}
+
+input ReviewFilter {
+    id: IntFilter
+    rating: IntFilter
+    comment: StringFilter
+    movieId: ID
+    userId: ID
+
+    AND: [ReviewFilter!]
+    OR: [ReviewFilter!]
+    NOT: ReviewFilter
+}
+
+input CreateReviewInput {
+    movieId: ID!
+    userId: ID!
+    rating: Int!
+    comment: String
+}
+
+input UpdateReviewInput {
+    rating: Int
+    comment: String
+}
+
+extend type Query {
+
+    review(id: ID!): Review
+
+    reviews(
+        filter: ReviewFilter
+        limit: Int = 10
+        offset: Int = 0
+    ): [Review!]!
+}
+
+extend type Mutation {
+
+    createReview(
+        input: CreateReviewInput!
+    ): Review!
+
+    updateReview(
+        id: ID!
+        input: UpdateReviewInput!
+    ): Review!
+
+    deleteReview(id: ID!): Boolean!
+}

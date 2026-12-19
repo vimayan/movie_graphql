@@ -1,0 +1,70 @@
+type Actor {
+    id: ID!
+    name: String!
+    dateOfBirth: String
+    nationality: String
+    biography: String
+
+    movies(
+        filter: MovieFilter
+        limit: Int = 10
+        offset: Int = 0
+    ): [Movie!]!
+
+    cast: [MovieCast!]!
+
+    movieCount: Int!
+    averageMovieRating: Float
+
+    createdAt: String!
+    updatedAt: String!
+}
+
+input ActorFilter {
+    id: IntFilter
+    name: StringFilter
+    nationality: StringFilter
+
+    AND: [ActorFilter!]
+    OR: [ActorFilter!]
+    NOT: ActorFilter
+}
+
+input CreateActorInput {
+    name: String!
+    dateOfBirth: String
+    nationality: String
+    biography: String
+}
+
+input UpdateActorInput {
+    name: String
+    dateOfBirth: String
+    nationality: String
+    biography: String
+}
+
+extend type Query {
+
+    actor(id: ID!): Actor
+
+    actors(
+        filter: ActorFilter
+        limit: Int = 10
+        offset: Int = 0
+    ): [Actor!]!
+}
+
+extend type Mutation {
+
+    createActor(
+        input: CreateActorInput!
+    ): Actor!
+
+    updateActor(
+        id: ID!
+        input: UpdateActorInput!
+    ): Actor!
+
+    deleteActor(id: ID!): Boolean!
+}

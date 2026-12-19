@@ -1,0 +1,27 @@
+type MovieGenre {
+    movieId: ID!
+    genreId: ID!
+
+    movie: Movie!
+    genre: Genre!
+}
+
+extend type Query {
+
+    movieGenres(
+        movieId: ID!
+    ): [MovieGenre!]!
+}
+
+extend type Mutation {
+
+    addGenreToMovie(
+        movieId: ID!
+        genreId: ID!
+    ): Movie!
+
+    removeGenreFromMovie(
+        movieId: ID!
+        genreId: ID!
+    ): Movie!
+}

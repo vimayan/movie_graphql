@@ -1,0 +1,47 @@
+type MovieCast {
+    movieId: ID!
+    actorId: ID!
+
+    movie: Movie!
+    actor: Actor!
+
+    characterName: String
+    role: String
+}
+
+input CreateMovieCastInput {
+    actorId: ID!
+    characterName: String
+    role: String
+}
+
+input UpdateMovieCastInput {
+    characterName: String
+    role: String
+}
+
+extend type Query {
+
+    movieCast(
+        movieId: ID!
+    ): [MovieCast!]!
+}
+
+extend type Mutation {
+
+    addActorToMovie(
+        movieId: ID!
+        input: CreateMovieCastInput!
+    ): MovieCast!
+
+    updateMovieCast(
+        movieId: ID!
+        actorId: ID!
+        input: UpdateMovieCastInput!
+    ): MovieCast!
+
+    removeActorFromMovie(
+        movieId: ID!
+        actorId: ID!
+    ): Boolean!
+}

@@ -1,0 +1,101 @@
+type Movie {
+  id: ID!
+  title: String!
+  description: String
+  releaseYear: Int!
+  duration: Int
+  language: String
+
+  actors: [Actor!]!
+  cast: [MovieCast!]!
+  genres: [Genre!]!
+
+  reviews(filter: ReviewFilter, limit: Int = 10, offset: Int = 0): [Review!]!
+
+  averageRating: Float
+  reviewCount: Int!
+  ratingDistribution: [RatingCount!]!
+
+  createdAt: String!
+  updatedAt: String!
+}
+
+type RatingCount {
+  rating: Int!
+  count: Int!
+}
+
+type MoviePage {
+  items: [Movie!]!
+  pageInfo: PageInfo!
+}
+
+input MovieFilter {
+  id: IntFilter
+  title: StringFilter
+  releaseYear: IntFilter
+  duration: IntFilter
+  language: StringFilter
+
+  genreIds: [ID!]
+  actorIds: [ID!]
+  minimumRating: Float
+
+  AND: [MovieFilter!]
+  OR: [MovieFilter!]
+  NOT: MovieFilter
+}
+
+enum MovieSortField {
+  ID
+  TITLE
+  RELEASE_YEAR
+  DURATION
+  AVERAGE_RATING
+  CREATED_AT
+}
+
+input MovieSort {
+  field: MovieSortField!
+  direction: SortDirection! = ASC
+}
+
+input CreateMovieInput {
+  title: String!
+  description: String
+  releaseYear: Int!
+  duration: Int
+  language: String
+
+  genreIds: [ID!]
+  cast: [CreateMovieCastInput!]
+}
+
+input UpdateMovieInput {
+  title: String
+  description: String
+  releaseYear: Int
+  duration: Int
+  language: String
+}
+
+extend type Query {
+  movie(id: ID!): Movie
+
+  movies(
+    filter: MovieFilter
+    sort: [MovieSort!]
+    limit: Int = 10
+    offset: Int = 0
+  ): MoviePage!
+
+  topRatedMovies(limit: Int = 10): [Movie!]!
+}
+
+extend type Mutation {
+  createMovie(input: CreateMovieInput!): Movie!
+
+  updateMovie(id: ID!, input: UpdateMovieInput!): Movie!
+
+  deleteMovie(id: ID!): Boolean!
+}
